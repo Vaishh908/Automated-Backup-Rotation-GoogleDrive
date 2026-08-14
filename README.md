@@ -1,6 +1,6 @@
 # Automated Backup and Rotation Script with Google Drive Integration
 
-## Project Overview
+# Project Description
 
 The **Automated Backup and Rotation Script with Google Drive Integration** is a Linux-based backup automation project designed to protect important project files hosted on a GitHub repository or server.
 
@@ -228,6 +228,7 @@ This runs the backup every five minutes.
 
 # Project Structure
 
+```text
 Automated-Backup-Rotation-GoogleDrive/
 │
 ├── backup_script.sh
@@ -243,9 +244,11 @@ Automated-Backup-Rotation-GoogleDrive/
     ├── 06-cron-config.png
     ├── 07-cron-execution.png
     └── 08-webhook-notification.png
+```
 
 ## Local backup storage:
 
+```text
 ~/backups/MyProject/
 │
 ├── backup.log
@@ -259,6 +262,7 @@ Automated-Backup-Rotation-GoogleDrive/
             ├── MyProject_20260814_125100.zip
             ├── MyProject_20260814_125129.zip
             └── MyProject_20260814_130501.zip
+```
 
 ---
  
@@ -294,16 +298,16 @@ The script checks whether the upload is successful and records the result in the
 
 The script applies configurable retention policies:
 
-DAILY_RETENTION=7
-WEEKLY_RETENTION=4
-MONTHLY_RETENTION=3
+- DAILY_RETENTION=7
+- WEEKLY_RETENTION=4
+- MONTHLY_RETENTION=3
 
 The rotation process:
 
-Retains the latest daily backups.
-Retains selected weekly backups, such as Sunday backups.
-Retains monthly backups.
-Deletes backups that exceed the configured retention limits.
+- Retains the latest daily backups.
+- Retains selected weekly backups, such as Sunday backups.
+- Retains monthly backups.
+- Deletes backups that exceed the configured retention limits.
 
 ---
 
@@ -373,6 +377,34 @@ The log confirmed:
 - Backup completed successfully
 
 Cron automation was also successfully tested, confirming that the backup script can execute automatically according to the configured schedule.
+
+---
+
+# Results
+
+The Automated Backup and Rotation Script with Google Drive Integration was successfully implemented and tested.
+
+The project successfully created timestamped ZIP backups in the required format, for example:
+
+- MyProject_20260814_130501.zip
+
+The backup was stored in the structured local directory:
+
+- /home/ubuntu/backups/MyProject/2026/08/14/
+
+The generated backup was successfully uploaded to the configured Google Drive BackupFolder using rclone.
+
+The backup rotation process executed successfully and checked the configured daily and weekly retention limits. The complete process was recorded in the backup log.
+
+The Cron job successfully executed the backup automatically, and the cURL webhook notification was successfully sent after the backup completed.
+
+Example successful log:
+
+- ZIP archive created successfully
+- Google Drive upload successful
+- Backup rotation completed
+- Notification sent successfully
+- Backup completed successfully**
 
 ---
 
