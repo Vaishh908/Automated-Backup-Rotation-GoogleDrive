@@ -183,9 +183,9 @@ RCLONE_REMOTE="gdrive:BackupFolder"
 WEBHOOK_URL="https://webhook.site/your-unique-url"
 
 
-DAILY_RETENTION=7
-WEEKLY_RETENTION=4
-MONTHLY_RETENTION=3
+- DAILY_RETENTION=7
+- WEEKLY_RETENTION=4
+- MONTHLY_RETENTION=3
 
 
 NOTIFY=true
@@ -319,14 +319,14 @@ The backup process is recorded in:
 
 Example:
 
-2026-08-14 13:05:01 - Starting backup
-2026-08-14 13:05:01 - Project: MyProject
-2026-08-14 13:05:01 - Backup file: MyProject_20260814_130501.zip
-2026-08-14 13:05:01 - ZIP archive created successfully
-2026-08-14 13:05:03 - Google Drive upload successful
-2026-08-14 13:05:03 - Backup rotation completed
-2026-08-14 13:05:04 - Notification sent successfully
-2026-08-14 13:05:04 - Backup completed successfully
+-2026-08-14 13:05:01 - Starting backup
+-2026-08-14 13:05:01 - Project: MyProject
+-2026-08-14 13:05:01 - Backup file: MyProject_20260814_130501.zip
+-2026-08-14 13:05:01 - ZIP archive created successfully
+-2026-08-14 13:05:03 - Google Drive upload successful
+-2026-08-14 13:05:03 - Backup rotation completed
+-2026-08-14 13:05:04 - Notification sent successfully
+-2026-08-14 13:05:04 - Backup completed successfully
 
 ---
 
