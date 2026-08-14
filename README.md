@@ -14,50 +14,6 @@ The complete workflow can be automated using Linux Cron.
 
 ---
 
-# Objectives
-
-The main objectives of this project are:
-
-- Back up a specified project directory.
-- Create ZIP archives of the project.
-- Generate timestamped backup filenames.
-- Store backups using a structured date-based directory.
-- Upload backups to Google Drive.
-- Use `rclone` for Google Drive CLI integration.
-- Implement daily backup rotation.
-- Implement weekly backup rotation.
-- Implement monthly backup rotation.
-- Automatically delete older backups.
-- Maintain detailed backup logs.
-- Send a cURL notification after successful backup.
-- Provide a `--no-notify` option.
-- Automate the backup process using Cron.
-- Keep retention settings configurable.
-
----
-
-# Features
-
-- Automated project backup
-- ZIP archive creation
-- Timestamped filenames
-- Date-based backup directories
-- Google Drive cloud backup
-- rclone CLI integration
-- Daily retention
-- Weekly retention
-- Monthly retention
-- Automatic backup rotation
-- Backup deletion
-- Backup logging
-- Cron logging
-- cURL webhook notification
-- `--no-notify` option
-- Cron-based scheduling
-- Configurable backup settings
-
----
-
 # Technology Stack
 
 | Technology | Purpose |
@@ -105,22 +61,7 @@ Verify the tools:
 - zip -v
 - curl --version
 - rclone version
-
----
-
-# Technologies used 
-
-Technology	Purpose
-Ubuntu Linux	Backup execution environment
-Bash	Automation and backup scripting
-ZIP	Compressing project files
-rclone	Google Drive integration
-Google Drive	Cloud backup storage
-Cron	Scheduled backup execution
-cURL	Webhook notification
-GitHub	Source project storage
-AWS EC2	Server environment
-
+  
 ---
 
 # Installation
