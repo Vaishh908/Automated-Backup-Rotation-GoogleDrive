@@ -64,6 +64,34 @@ Verify the tools:
   
 ---
 
+# Required Packages
+
+Update the Ubuntu package repository:
+
+ sudo apt update
+
+Install the required packages:
+
+ sudo apt install zip unzip curl -y
+
+Verify Bash:
+
+ - bash --version
+
+Verify ZIP:
+
+ - zip -v
+
+Verify cURL:
+
+ - curl --version
+
+Verify Cron:
+
+ - cron --version
+
+---
+
 # Installation
 
 # Step 1: Create the Project Directory
@@ -413,7 +441,7 @@ Example successful log:
 - Google Drive upload successful
 - Backup rotation completed
 - Notification sent successfully
-- Backup completed successfully**
+- Backup completed successfully
 
 ---
 
