@@ -306,6 +306,8 @@ The backup is stored in:
 
 ~/backups/MyProject/2026/08/14/
 
+<img width="1920" height="1080" alt="Screenshot 2026-08-14 182209" src="https://github.com/user-attachments/assets/3e91c567-8fea-423e-a517-b8184f217c4b" />
+
 ---
 
 # Step 2: Google Drive Upload
