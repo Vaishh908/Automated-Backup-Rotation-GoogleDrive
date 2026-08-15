@@ -77,6 +77,8 @@ Place the backup script inside this directory:
 
 backup_script.sh
 
+<img width="1920" height="1080" alt="Screenshot 2026-08-14 180711" src="https://github.com/user-attachments/assets/f96d92e7-1490-40dd-97f5-a6343f203682" />
+
 ---
 
 # Step 2: Make the Script Executable
@@ -86,15 +88,25 @@ chmod +x backup_script.sh
 ---
 
 # Step 3: Install rclone
+
 curl https://rclone.org/install.sh | sudo bash
+
+<img width="1920" height="1080" alt="Screenshot 2026-08-14 165329" src="https://github.com/user-attachments/assets/f36d3ba2-7968-4377-842c-26e345e2caf3" />
 
 Verify:
 
 rclone version
 
+<img width="1920" height="1080" alt="Screenshot 2026-08-14 165318" src="https://github.com/user-attachments/assets/b6313e8d-7b16-485c-bf22-bbe7d3e4feff" />
+
 ---
 
 # Step 4: Configure Google Drive
+
+
+
+<img width="1920" height="1080" alt="Screenshot 2026-08-14 172847" src="https://github.com/user-attachments/assets/4f87d75b-847e-40e5-8eac-13d08eb23984" />
+
 
 Run:
 
@@ -107,6 +119,8 @@ n) New remote
 Enter:
 
 name> gdrive
+
+<img width="1920" height="1080" alt="Screenshot 2026-08-14 165742" src="https://github.com/user-attachments/assets/448f8143-e272-4c10-9213-bf7382ec0ae9" />
 
 Select:
 
@@ -159,6 +173,8 @@ The backup destination is:
 
 gdrive:BackupFolder
 
+<img width="1920" height="1080" alt="Screenshot 2026-08-14 180321" src="https://github.com/user-attachments/assets/41110dd4-4130-468f-831f-5e365f950963" />
+
 ---
 
 # Step 6: Configure the Script
@@ -192,6 +208,8 @@ NOTIFY=true
 
 Change these values according to your project.
 
+<img width="1920" height="1080" alt="Screenshot 2026-08-14 180625" src="https://github.com/user-attachments/assets/d54d2956-f224-467f-89a0-7512a70916ac" />
+
 ---
 
 # Step 7: Run the Backup Manually
@@ -201,6 +219,8 @@ Change these values according to your project.
 To disable the webhook notification:
 
 ./backup_script.sh --no-notify
+
+<img width="1920" height="1080" alt="Screenshot 2026-08-14 180945" src="https://github.com/user-attachments/assets/9aa4cfcb-679b-412b-a327-f67b06e1253c" />
 
 ---
 
@@ -214,6 +234,8 @@ Example daily schedule:
 
 0 2 * * * /home/ubuntu/backup-project/backup.sh >> /home/ubuntu/backups/MyProject/cron.log 2>&1
 
+<img width="1920" height="1080" alt="Screenshot 2026-08-14 183016" src="https://github.com/user-attachments/assets/6c795430-d036-495b-a202-acacb6c4849b" />
+
 Verify:
 
 crontab -l
@@ -221,6 +243,8 @@ crontab -l
 During testing, the following schedule was used:
 
 */5 * * * * /home/ubuntu/backup-project/backup.sh >> /home/ubuntu/backups/MyProject/cron.log 2>&1
+
+<img width="1920" height="1080" alt="Screenshot 2026-08-14 183109" src="https://github.com/user-attachments/assets/80ae42e9-552f-4c14-ae6f-cd034a1cb1fb" />
 
 This runs the backup every five minutes.
 
@@ -292,6 +316,8 @@ rclone copy backup.zip gdrive:BackupFolder
 
 The script checks whether the upload is successful and records the result in the log.
 
+<img width="1920" height="1080" alt="Screenshot 2026-08-14 180711" src="https://github.com/user-attachments/assets/f1edfcf0-9e64-4b3b-b767-9332a5ac7c0c" />
+
 ---
 
 # Step 3: Backup Rotation
@@ -319,14 +345,16 @@ The backup process is recorded in:
 
 Example:
 
--2026-08-14 13:05:01 - Starting backup
--2026-08-14 13:05:01 - Project: MyProject
--2026-08-14 13:05:01 - Backup file: MyProject_20260814_130501.zip
--2026-08-14 13:05:01 - ZIP archive created successfully
--2026-08-14 13:05:03 - Google Drive upload successful
--2026-08-14 13:05:03 - Backup rotation completed
--2026-08-14 13:05:04 - Notification sent successfully
--2026-08-14 13:05:04 - Backup completed successfully
+- 2026-08-14 13:05:01 - Starting backup
+- 2026-08-14 13:05:01 - Project: MyProject
+- 2026-08-14 13:05:01 - Backup file: MyProject_20260814_130501.zip
+- 2026-08-14 13:05:01 - ZIP archive created successfully
+- 2026-08-14 13:05:03 - Google Drive upload successful
+- 2026-08-14 13:05:03 - Backup rotation completed
+- 2026-08-14 13:05:04 - Notification sent successfully
+- 2026-08-14 13:05:04 - Backup completed successfully
+
+<img width="1324" height="440" alt="Screenshot 2026-08-14 180945" src="https://github.com/user-attachments/assets/429d4300-b101-469f-8507-d1c812df83da" />
 
 ---
 
@@ -339,9 +367,13 @@ curl -X POST \
 -d '{"project":"MyProject","date":"2026-08-14 13:05:04","test":"BackupSuccessful"}' \
 https://webhook.site/your-unique-url
 
+<img width="1920" height="1080" alt="Screenshot 2026-08-14 180849" src="https://github.com/user-attachments/assets/19290ede-abec-48f4-bb8a-ea5fee55f266" />
+
 The notification can be disabled using:
 
 ./backup_script.sh --no-notify
+
+<img width="1399" height="535" alt="timestamped-backup" src="https://github.com/user-attachments/assets/a58642c5-18cd-47a3-bab3-3313478effdc" />
 
 ---
 
@@ -352,31 +384,6 @@ Cron automatically executes the script according to the configured schedule.
 The successful Cron execution was verified using:
 
 cat ~/backups/MyProject/cron.log
-Results
-
-The project was successfully implemented and tested.
-
-A timestamped ZIP backup was successfully created:
-
-MyProject_20260814_130501.zip
-
-The backup was stored locally in the required structure:
-
-/home/ubuntu/backups/MyProject/2026/08/14/
-
-The backup was successfully uploaded to:
-
-gdrive:BackupFolder
-
-The log confirmed:
-
-- ZIP archive created successfully
-- Google Drive upload successful
-- Backup rotation completed
-- Notification sent successfully
-- Backup completed successfully
-
-Cron automation was also successfully tested, confirming that the backup script can execute automatically according to the configured schedule.
 
 ---
 
