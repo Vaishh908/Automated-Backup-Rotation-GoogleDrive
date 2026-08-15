@@ -1,0 +1,8 @@
+{
+  "backup_source": "/home/ubuntu/project",
+  "backup_directory": "/home/ubuntu/backups",
+  "gdrive_remote": "gdrive",
+  "gdrive_folder": "project-backups",
+  "retention_days": 7,
+  "webhook_url": "YOUR_WEBHOOK_URL"
+}
